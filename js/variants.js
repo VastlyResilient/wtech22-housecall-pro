@@ -15,7 +15,9 @@
       jobs.push(vh => { const r = say.getBoundingClientRect(); const p = clamp((vh * .88 - r.top) / (vh * .55), 0, 1); const n = Math.round(p * spans.length); spans.forEach((s, i) => s.classList.toggle('on', i < n)); }); } }
   // about 3: the wordmark fills with the logo gradient as it crosses the screen
   if (A === '3') { const w = q('[data-fill]');
-    if (w) jobs.push(vh => { const r = w.getBoundingClientRect(); w.style.setProperty('--fill', (clamp((vh * .95 - r.top) / (vh * .6), 0, 1) * 100).toFixed(1) + '%'); }); }
+    // speed pass, Dec 5: measured only while the wordmark is within a screen of the viewport (plus once as it leaves, to settle at 0% or 100%)
+    if (w) { let near = true, settled = false; new IntersectionObserver(es => { near = es[es.length - 1].isIntersecting; settled = false; kick(); }, { rootMargin: '100% 0px' }).observe(w);
+      jobs.push(vh => { if (!near && settled) return; settled = !near; const r = w.getBoundingClientRect(); w.style.setProperty('--fill', (clamp((vh * .95 - r.top) / (vh * .6), 0, 1) * 100).toFixed(1) + '%'); }); } }
 
   // gallery 1: tabs
   if (G === '1') { const grid = q('.gv1-grid'), btns = qa('.gvx1 .gv-tabs button');

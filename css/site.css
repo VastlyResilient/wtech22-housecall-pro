@@ -161,7 +161,7 @@ body.mopen .kebab span:nth-child(1){transform:translateX(7px)}body.mopen .kebab 
 .why{position:relative;overflow-x:clip;padding:80px var(--pad);display:flex;flex-direction:column;align-items:center}
 .why-in{width:100%;max-width:var(--max);display:flex;flex-direction:column;gap:64px}
 .why-sticky{position:sticky;top:140px;z-index:1;display:flex;flex-direction:column;gap:64px}
-.track{display:flex;gap:64px;width:2407px}
+.track{display:flex;gap:64px;width:2407px;will-change:transform}
 .wcard{position:relative;flex:0 0 554px;height:327px;border-radius:8px;background:var(--ice);padding:48px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
 .wcard .tag{font:300 16px/22.4px Inter,sans-serif;letter-spacing:-.2px;color:var(--navy);position:relative;z-index:2;transition:color .5s}
 .wcard .l2{height:1px;margin:12px 0 14px;background:linear-gradient(90deg,var(--navy),rgba(5,58,100,.1));position:relative;z-index:2;transition:background .5s}

@@ -14,6 +14,7 @@
 <link rel="preload" href="/wtech22-housecall-pro/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/wtech22-housecall-pro/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://wtech22-assistant-production.up.railway.app" crossorigin>
+<link rel="preconnect" href="https://online-booking.housecallpro.com">
 <link rel="stylesheet" href="/wtech22-housecall-pro/css/fonts.css">
 <link rel="stylesheet" href="/wtech22-housecall-pro/css/site.css">
 
@@ -115,12 +116,28 @@
     <div class="assist-acts"><a href="tel:+14754224628"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call</a><a href="sms:+14754224628"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text</a><a href="/wtech22-housecall-pro/book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Book online</a></div>
   </section>
 </div>
-<script src="https://online-booking.housecallpro.com/script.js?token=0b9d98a7345c4b758dca1b073a176f9a&orgName=wtech22-Heating-and-Cooling" defer></script>
 <script>
-document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('a[href="/wtech22-housecall-pro/book"], a[href="/wtech22-housecall-pro/book/"]');
-  if (a && window.HCPWidget) { e.preventDefault(); HCPWidget.openModal(); }
-});
+/* Housecall Pro booking. The widget is fetched once the page has settled (or the moment someone reaches for a booking
+   button), so it never competes with the first paint or with scrolling. Every booking button opens it. */
+(function () {
+  var SRC = 'https://online-booking.housecallpro.com/script.js?token=0b9d98a7345c4b758dca1b073a176f9a&orgName=wtech22-Heating-and-Cooling';
+  var DIRECT = 'https://book.housecallpro.com/book/wtech22-Heating-and-Cooling/0b9d98a7345c4b758dca1b073a176f9a?v2=true';
+  var SEL = 'a[href="/wtech22-housecall-pro/book"], a[href="/wtech22-housecall-pro/book/"]';
+  var state = 0, want = false, lastScroll = 0;
+  function show() { if (window.HCPWidget && HCPWidget.openModal) { want = false; HCPWidget.openModal(); return true; } return false; }
+  function poll(n) { if (!want || show()) return; if (n > 80) { want = false; location.href = DIRECT; return; } setTimeout(function () { poll(n + 1); }, 50); }
+  function load() { if (state) return; state = 1; var s = document.createElement('script'); s.src = SRC; s.async = true;
+    s.onerror = function () { state = 3; if (want) { want = false; location.href = DIRECT; } }; document.head.appendChild(s); }
+  window.wtBook = function () { if (show()) return; if (state === 3) { location.href = DIRECT; return; } want = true; load(); poll(0); };
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest(SEL); if (a) { e.preventDefault(); window.wtBook(); } });
+  ['pointerover', 'touchstart', 'focusin'].forEach(function (t) { document.addEventListener(t, function (e) {
+    if (!state && e.target.closest && e.target.closest(SEL + ', .bk-panel')) load(); }, { passive: true, capture: true }); });
+  addEventListener('scroll', function () { lastScroll = Date.now(); }, { passive: true });
+  function idle() { if (state) return; if (Date.now() - lastScroll < 1200) { setTimeout(idle, 600); return; } load(); }
+  if (/[?&]booking/.test(location.search)) load();
+  else if (document.readyState === 'complete') setTimeout(idle, 2500);
+  else addEventListener('load', function () { setTimeout(idle, 2500); });
+})();
 </script>
 </body>
 </html>

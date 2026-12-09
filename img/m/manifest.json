@@ -317,16 +317,6 @@
   "alt": "A new boiler installation in a basement",
   "kind": "boiler"
  },
- "furnace-goodman": {
-  "w": 640,
-  "h": 853,
-  "sizes": [
-   480,
-   640
-  ],
-  "alt": "A Goodman furnace installed in a utility room",
-  "kind": "furnace"
- },
  "furnace-new": {
   "w": 900,
   "h": 508,
@@ -479,17 +469,6 @@
   ],
   "alt": "A pair of new condensers",
   "kind": "heat-pump"
- },
- "oil-tank": {
-  "w": 900,
-  "h": 550,
-  "sizes": [
-   480,
-   800,
-   900
-  ],
-  "alt": "An indoor oil tank installation",
-  "kind": "oil-tank"
  },
  "gauges": {
   "w": 640,

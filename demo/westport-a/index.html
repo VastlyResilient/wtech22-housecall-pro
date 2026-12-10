@@ -67,7 +67,7 @@ oaiq("init", { pixelId: "7m6xwJEdan71X1Qt6VfuQB" });
 
 /* ---------- A · hero: pinned scroll film from the gable to the new heat pump ---------- */
 .fa-hero{position:relative;height:250svh;background:var(--deep)}
-.fa-hero.hero{height:250svh;min-height:0;padding:0;display:block;overflow:visible} /* uses the site's .hero only so the header stays white over the film */
+.fa-hero.hero{height:250svh;min-height:0;padding:0;display:block;overflow:visible} /* the site's .hero, so the logo stays white over the whole film */
 .fa-hero .fa-h1{font:400 clamp(44px,6.4vw,92px)/1 Geist,sans-serif;letter-spacing:-.04em;max-width:none}
 .fa-stage{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff}
 .fa-media,.fa-l{position:absolute;inset:0}
@@ -127,7 +127,7 @@ oaiq("init", { pixelId: "7m6xwJEdan71X1Qt6VfuQB" });
 .tmap .tm-town .tm-pulse{fill:rgba(66,189,255,.35);stroke:none;transform-box:fill-box;transform-origin:center;animation:tlPulse 2.2s ease-out infinite}
 .tmap .tm-town text{font-size:16px}
 .tmap .tm-route{fill:none;stroke:#fff;stroke-width:2.4;stroke-dasharray:7 6;stroke-linecap:round}
-.tmap svg{clip-path:inset(0 0 0 100%);transition:clip-path 1.6s var(--ease-out) .3s}
+.tmap svg{clip-path:inset(0 0 0 100%);transition:clip-path 1.1s var(--ease-out) .15s}
 .tmap.in svg{clip-path:inset(0 0 0 0)}
 @keyframes tlPulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(3.2);opacity:0}}
 
@@ -173,7 +173,7 @@ oaiq("init", { pixelId: "7m6xwJEdan71X1Qt6VfuQB" });
 .bh{padding:140px var(--pad) 70px;background:linear-gradient(180deg,var(--ice),#fff)}
 .bh-in{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .bh-eye{display:flex;align-items:center;gap:8px;font:400 14px/18px Geist,sans-serif;text-transform:uppercase;color:var(--navy);margin:0 0 18px}
-.bh-h1{font:400 clamp(42px,5.4vw,80px)/1.02 Geist,sans-serif;letter-spacing:-.04em;color:var(--ink);margin:0}
+.bh h1.bh-h1{font:400 clamp(42px,5.4vw,80px)/1.02 Geist,sans-serif;letter-spacing:-.04em;color:var(--ink);margin:0}
 .bh-h1 .tln{display:block;overflow:hidden;padding-bottom:.06em}
 .bh-h1 .tln>span{display:inline-block;transform:translateY(105%);animation:tlWord 1s var(--ease-out) .15s forwards}
 .bh-h1 .tln+.tln>span{animation-delay:.3s;color:var(--navy)}
@@ -216,7 +216,7 @@ oaiq("init", { pixelId: "7m6xwJEdan71X1Qt6VfuQB" });
 .cr.in{clip-path:inset(0 0 0 0 round 16px)}
 .cr img{transform:scale(1.1);transition:transform 1.6s var(--ease-out)}
 .cr.in img{transform:none}
-.tmap.cr svg{transition-delay:1s}
+.tmap.cr svg{transition-delay:.5s}
 
 .sw-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
 .sw-img{border-radius:16px;overflow:hidden}
@@ -279,6 +279,10 @@ oaiq("init", { pixelId: "7m6xwJEdan71X1Qt6VfuQB" });
   .bh-chip{left:12px;bottom:-22px;padding:12px 16px}
   .bh-chip b{font-size:20px}
   .bh-copy{margin-top:18px}
+  .bh-copy{display:flex;flex-direction:column}
+  .bh-copy>.fa-acts{order:3;margin-top:20px}
+  .bh-copy>.bh-checks{order:4}
+  .bh-copy>div.rise:last-child{order:5}
   .lb-i{grid-template-columns:48px 1fr;gap:16px}
   .lb-i>div:last-child{grid-column:1/-1}
   .lb-ic{width:48px;height:48px}
@@ -289,6 +293,21 @@ oaiq("init", { pixelId: "7m6xwJEdan71X1Qt6VfuQB" });
   .bg-0,.bg-1,.bg-2,.bg-3,.bg-4,.bg-5{grid-column:span 1;grid-row:span 1}
   .bg-0{grid-column:span 2;grid-row:span 1}
   .bc-out{grid-template-columns:1fr}
+}
+
+/* review fixes, Dec 10 */
+.tmap .tm-sub{font-size:11px;fill:rgba(255,255,255,.85)}
+.bh.phead{display:block;justify-content:normal;padding:140px var(--pad) 70px}
+.rq-f figcaption{display:block;text-align:center}
+.rq-f figcaption .tl-stars{display:inline-flex;vertical-align:-2px;margin-right:8px}
+.bg-f::after{height:60%;background:linear-gradient(0deg,rgba(3,31,37,.78),rgba(3,31,37,0))}
+@media (max-width:809.98px){
+  .bh.phead{padding:118px var(--pad) 70px}
+  .fa-f{grid-template-columns:40px 1fr;row-gap:4px}
+  .fa-f .fa-ic{grid-row:span 2;align-self:start}
+  .fa-f b{min-width:0}
+  .bg-5{grid-column:span 2}
+  .fa-beat{top:34%;font:400 26px/1.22 Geist,sans-serif;text-shadow:0 2px 18px rgba(3,31,37,.75),0 0 2px rgba(3,31,37,.4)}
 }
 </style>
 </head>
@@ -350,13 +369,13 @@ oaiq("init", { pixelId: "7m6xwJEdan71X1Qt6VfuQB" });
 <section class="fa sec lightsec" aria-labelledby="fa-h"><div class="wrap fa-grid">
   <div><div class="tl-head"><p class="tl-lab"><b></b>Westport at a glance</p><h2 class="h2" id="fa-h">Why Westport homes are switching.</h2></div>
     <div class="fa-fs"><div class="fa-f up"><span class="fa-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="15" y1="22" y2="22" /> <line x1="4" x2="14" y1="9" y2="9" /> <path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18" /> <path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5" /></svg></span><b>47.0%</b><span>of Westport homes heat with fuel oil, and 30.9% with gas</span></div><div class="fa-f up"><span class="fa-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><b>1967</b><span>median year Westport homes were built</span></div><div class="fa-f up"><span class="fa-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg></span><b>Eversource</b><span>electric customers, so homes qualify for Energize CT rebates and the Green Bank loan</span></div></div><p class="tl-fine">U.S. Census Bureau, American Community Survey 2020–2024 5-year (tables B25040 and B25035); Eversource town list. Checked Dec 10, 2026.</p></div>
-  <div class="tmap up" style="aspect-ratio:500/420">
-  <img src="/wtech22-housecall-pro/img/map-lit-3c.jpg" alt="Map of Fairfield County, CT with Westport and wtech22's home base in Trumbull marked" width="1920" height="1440" loading="lazy" decoding="async" style="width:384.000%;left:-52.000%;top:-195.238%">
-  <svg viewBox="260 820 500 420" aria-hidden="true">
+  <div class="tmap up" style="aspect-ratio:500/375">
+  <img src="/wtech22-housecall-pro/img/map-lit-3c.jpg" alt="Map of Fairfield County, CT with Westport and wtech22's home base in Trumbull marked" width="1920" height="1440" loading="lazy" decoding="async" style="width:384.000%;left:-66.000%;top:-229.333%">
+  <svg viewBox="330 860 500 375" aria-hidden="true">
     <g class="tm-dot"><circle cx="419.1" cy="1073.8" r="3.2"/><text x="412.1" y="1077.8" text-anchor="end">Wilton</text></g><g class="tm-dot"><circle cx="442.8" cy="1157.3" r="3.2"/><text x="435.8" y="1161.3" text-anchor="end">Norwalk</text></g><g class="tm-dot"><circle cx="560.5" cy="1132.4" r="3.2"/><text x="553.5" y="1136.4" text-anchor="end">Fairfield</text></g><g class="tm-dot"><circle cx="616.9" cy="1083.5" r="3.2"/><text x="609.9" y="1087.5" text-anchor="end">Bridgeport</text></g>
     <path class="tm-route" d="M612.8 1021.6 Q548.25 951.6 483.7 1132.4"/>
-    <g class="tm-home"><circle cx="612.8" cy="1021.6" r="6"/><text x="624.8" y="1026.6">Trumbull · home base</text></g>
-    <g class="tm-town"><circle class="tm-pulse" cx="483.7" cy="1132.4" r="9"/><circle cx="483.7" cy="1132.4" r="7"/><text x="469.7" y="1120.4" text-anchor="end">Westport</text></g>
+    <g class="tm-home"><circle cx="612.8" cy="1021.6" r="6"/><text x="624.8" y="1022.6">Trumbull<tspan class="tm-sub" x="624.8" dy="15">home base</tspan></text></g>
+    <g class="tm-town"><circle class="tm-pulse" cx="483.7" cy="1132.4" r="9"/><circle cx="483.7" cy="1132.4" r="7"/><text x="469.7" y="1137.4" text-anchor="end">Westport</text></g>
   </svg>
 </div>
 </div></section>
@@ -373,7 +392,7 @@ oaiq("init", { pixelId: "7m6xwJEdan71X1Qt6VfuQB" });
 
 <section class="rq sec lightsec"><div class="wrap">
   <figure class="rq-f"><blockquote class="rq-q"><span>“Had</span> <span>our</span> <span>AC</span> <span>and</span> <span>oil</span> <span>heat</span> <span>converted</span> <span>to</span> <span>a</span> <span>heat</span> <span>pump,</span> <span>along</span> <span>with</span> <span>a</span> <span>new</span> <span>electric</span> <span>hot</span> <span>water</span> <span>heater.</span> <span>The</span> <span>team</span> <span>worked</span> <span>with</span> <span>CT</span> <span>Green</span> <span>Bank</span> <span>to</span> <span>make</span> <span>sure</span> <span>everything</span> <span>met</span> <span>the</span> <span>rebate</span> <span>requirements.”</span></blockquote>
-  <figcaption><span class="tl-stars" aria-hidden="true"><svg class="st1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="st1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="st1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="st1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="st1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><b>Greg S.</b> · Google review · Nov 2026 · AC and oil heat to a heat pump</figcaption></figure>
+  <figcaption><span class="tl-stars" aria-hidden="true"><svg class="st1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="st1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="st1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="st1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="st1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><b>Greg S.</b>&nbsp;· Google review&nbsp;· Nov 2026&nbsp;· AC and oil heat to a heat pump</figcaption></figure>
 </div></section>
 
 <section class="sec faq lightsec" id="faq"><div class="wrap"><div class="faq-in"><ul><li><button type="button" aria-expanded="false">Do you install heat pumps in Westport? <span class="pl" aria-hidden="true">+</span></button><div class="ans"><div><p>Yes. Westport is one of the 23 Fairfield County towns we serve, and our shop is in Trumbull. Book online or call for a free in-home estimate.</p></div></div></li><li><button type="button" aria-expanded="false">Which rebates can I get? <span class="pl" aria-hidden="true">+</span></button><div class="ans"><div><p>For 2026 installs, Energize CT pays $1,500 per ton when a heat pump replaces oil, propane, gas or electric baseboard heat, up to $10,000 per home. The CT Green Bank offers 1.99% for 5 years on eligible heat pump projects up to $25,000, through March 31, 2027. The federal tax credit ended after 2025. We go through what fits your home at the estimate.</p></div></div></li><li><button type="button" aria-expanded="false">Will a heat pump keep my house warm in January? <span class="pl" aria-hidden="true">+</span></button><div class="ans"><div><p>Cold-climate heat pumps are built for Connecticut winters. We size the system for your house at the estimate, and we install Mitsubishi Hyper-Heat and American Standard cold-climate systems, ducted and ductless.</p></div></div></li><li><button type="button" aria-expanded="false">What happens to my oil boiler and tank? <span class="pl" aria-hidden="true">+</span></button><div class="ans"><div><p>That depends on your home and your plans, and we settle it at the estimate. We also do oil tank removal, so the same team can take care of the tank if you decide to remove it.</p></div></div></li></ul><h2 class="h2 faqh">Questions From Westport.</h2></div></div></section>
@@ -454,7 +473,7 @@ oaiq("init", { pixelId: "7m6xwJEdan71X1Qt6VfuQB" });
   var pre = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { qa('img[loading=lazy]', e.target).forEach(function (i) { i.loading = 'eager'; if (i.decode) i.decode().catch(function () {}); }); pre.unobserve(e.target); } }); }, { rootMargin: '2000px 0px' });
   qa('.tlp > section').forEach(function (s) { pre.observe(s); });
 
-  var hero = q('.fa-hero'), l1 = q('.fa-l1'), l2 = q('.fa-l2'), b1 = q('.fa-b1'), b2 = q('.fa-b2'), cue = q('.fa-cue');
+  var hero = q('.fa-hero'), l1 = q('.fa-l1'), l2 = q('.fa-l2'), b1 = q('.fa-b1'), b2 = q('.fa-b2'), cue = q('.fa-cue'), copy = q('.fa-copy');
   var cards = qa('.ka-card'), stack = q('.ka-stack');
   var list = q('.st-list'), line = q('.st-line i'), steps = qa('.st-i');
   var ra = q('.ra'), track = q('.ra-track');
@@ -475,6 +494,7 @@ oaiq("init", { pixelId: "7m6xwJEdan71X1Qt6VfuQB" });
       G.dist = dist; ra.style.height = (vh + dist * 1.15) + 'px'; G.rT = docTop(ra); G.rR = ra.offsetHeight - vh;
     }
     if (quote) G.qT = docTop(quote);
+    G.mob = w.innerWidth < 810;
     last = -1; frame();
   }
 
@@ -490,6 +510,11 @@ oaiq("init", { pixelId: "7m6xwJEdan71X1Qt6VfuQB" });
       var o1 = Math.min(ramp(p, .06, .2), 1 - ramp(p, .4, .52)), o2 = ramp(p, .6, .76);
       b1.style.opacity = o1.toFixed(3); b1.style.transform = 'translateY(' + (20 * (1 - ramp(p, .06, .2))).toFixed(1) + 'px)';
       b2.style.opacity = o2.toFixed(3); b2.style.transform = 'translateY(' + (20 * (1 - o2)).toFixed(1) + 'px)';
+      if (G.mob) { // phones: the headline steps aside while the story lines play, then returns over the finished scene
+        var oc = Math.max(1 - ramp(p, .03, .12), ramp(p, .86, .96));
+        copy.style.opacity = oc.toFixed(3); copy.style.visibility = oc < .02 ? 'hidden' : '';
+        b2.style.opacity = Math.min(o2, 1 - ramp(p, .8, .88)).toFixed(3);
+      }
       if (cue) cue.style.opacity = (1 - ramp(p, 0, .08)).toFixed(3);
     }
     if (G.cards) {
@@ -507,7 +532,7 @@ oaiq("init", { pixelId: "7m6xwJEdan71X1Qt6VfuQB" });
     }
     if (ra && G.dist) { track.style.transform = 'translate3d(' + (-G.dist * cl((y - G.rT) / G.rR)).toFixed(1) + 'px,0,0)'; }
     if (quote) {
-      var k = Math.round(qw.length * cl((y + vh * .85 - G.qT) / (vh * .55)));
+      var k = Math.round(qw.length * cl((y + vh * .9 - G.qT) / (vh * .4)));
       if (k !== lit) { qw.forEach(function (s, i) { s.classList.toggle('on', i < k); }); lit = k; }
     }
   }

@@ -27,4 +27,15 @@
   }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' });
   blocks.forEach(function (b) { io.observe(b); });
+  // ?tour=1 (for screen recordings only): after the page settles, glide down so the badge sits in view.
+  if (/[?&]tour=1/.test(location.search)) addEventListener('load', function () {
+    setTimeout(function () {
+      var b = blocks[0], r = b.getBoundingClientRect(), hd = d.querySelector('header'),
+          hb = hd ? hd.getBoundingClientRect().bottom : 0, y0 = scrollY,
+          to = Math.max(0, Math.round(r.top + y0 - Math.max(hb + 20, (innerHeight - r.height) / 2))), t0 = 0;
+      function f(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1800), k = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        scrollTo(0, y0 + (to - y0) * k); if (p < 1) requestAnimationFrame(f); }
+      requestAnimationFrame(f);
+    }, +(new URLSearchParams(location.search).get('wait') || 1500));
+  });
 })();

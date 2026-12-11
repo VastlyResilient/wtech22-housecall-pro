@@ -1,0 +1,53 @@
+/* Energize CT badge: three compact footer variations (demo, Dec 10, 2026). Only transform, opacity and clip-path move. */
+
+/* ---- 1. Bottom-bar mark: a small badge set into the copyright bar, beside "Veteran-owned · BBB A+" ---- */
+.efa-wrap{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap}
+.efa{position:relative;display:inline-block;width:132px;line-height:0;text-decoration:none}
+.efa .ec-logo{clip-path:inset(0 100% 0 0)}
+.efa.go .ec-logo{animation:efWipeR 1.1s cubic-bezier(.65,0,.3,1) .1s both}
+.efa-scan{position:absolute;inset:-14% 0;pointer-events:none;opacity:0}
+.efa-scan::after{content:"";position:absolute;top:0;bottom:0;left:0;width:1.5px;background:var(--blue);box-shadow:0 0 10px 2px rgba(0,127,228,.4)}
+.efa.go .efa-scan{animation:efScan 1.1s cubic-bezier(.65,0,.3,1) .1s both}
+.efa-sep{width:1px;height:22px;background:rgba(60,50,30,.18);transform:scaleY(0)}
+.efa.go + .efa-sep{animation:efGrowY .6s cubic-bezier(.65,0,.3,1) .9s both}
+@keyframes efWipeR{to{clip-path:inset(0 0 0 0)}}
+@keyframes efScan{0%{opacity:0;transform:translateX(0)}8%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateX(132px)}}
+@keyframes efGrowY{to{transform:scaleY(1)}}
+@media (max-width:1099.98px){.efa-wrap{margin-top:10px;gap:12px}.efa{width:124px}.efa-sep{display:none}}
+
+/* ---- 2. Brand-column line: badge and one short line under the social icons, no box ---- */
+.efb{display:grid;grid-template-columns:148px 1px auto;align-items:center;gap:16px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(60,50,30,.1);max-width:360px;text-decoration:none;position:relative}
+.efb::before{content:"";position:absolute;left:0;top:-1px;width:56px;height:1.5px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%}
+.efb.go::before{animation:efGrowX .8s cubic-bezier(.65,0,.25,1) .1s both}
+.efb .ec-logo{clip-path:inset(100% 0 0 0)}
+.efb.go .ec-logo{animation:efWipeUp .9s cubic-bezier(.7,0,.2,1) .35s both}
+.efb-rule{width:1px;align-self:stretch;background:rgba(60,50,30,.14);transform:scaleY(0);transform-origin:50% 0}
+.efb.go .efb-rule{animation:efGrowY .7s cubic-bezier(.65,0,.3,1) .9s both}
+.efb-t{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:400 13px/18px Inter,sans-serif;color:#5d5b55;opacity:0;transform:translateX(-8px)}
+.efb.go .efb-t{animation:efIn .7s cubic-bezier(.2,.7,.2,1) 1.05s both}
+.efb-t b{font-weight:600;color:#151412}
+.efb-t span{display:inline-flex;white-space:nowrap;align-items:center;gap:5px;transition:color .2s}
+.efb-t svg{width:13px;height:13px;transition:transform .3s}
+.efb:hover .efb-t span{color:#151412}.efb:hover .efb-t svg{transform:translateX(3px)}
+@keyframes efGrowX{to{transform:scaleX(1)}}
+@keyframes efWipeUp{to{clip-path:inset(0 0 0 0)}}
+@keyframes efIn{to{opacity:1;transform:none}}
+
+/* ---- 3. Programs column: a small navy chip as a fourth footer column, rings pulse from the starburst ---- */
+.fv-cols.efc-cols{grid-template-columns:repeat(4,auto);gap:56px}
+.efc{position:relative;display:block;width:176px;padding:14px 16px;border-radius:10px;overflow:hidden;background:radial-gradient(130% 150% at 30% 35%,#0b4f86 0,#053a64 50%,#04233d 100%);text-decoration:none;
+  clip-path:circle(0% at 67% 60%)}
+.efc.go{animation:efIris 1.1s cubic-bezier(.7,0,.2,1) .1s both}
+.efc .ec-logo{--g1:rgba(124,196,255,.9);--g2:#fff;opacity:0;transform:scale(.95);position:relative;z-index:1}
+.efc.go .ec-logo{animation:efIn .7s cubic-bezier(.2,.7,.2,1) .5s both}
+.efc-ring{position:absolute;left:67%;top:60%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:1.2px solid rgba(124,196,255,.7);opacity:0;transform:scale(.3);pointer-events:none}
+.efc.go .efc-ring{animation:efRing 2.2s cubic-bezier(.2,.6,.3,1) calc(.9s + var(--i)*.7s) 3 both}
+@keyframes efIris{from{clip-path:circle(0% at 67% 60%)}to{clip-path:circle(150% at 67% 60%)}}
+@keyframes efRing{0%{opacity:0;transform:scale(.3)}15%{opacity:.9}100%{opacity:0;transform:scale(2.4)}}
+.efc-a{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:400 15px/21px Inter,sans-serif;color:#5d5b55;transition:color .2s}
+.efc-a svg{width:14px;height:14px;transition:transform .3s}
+.efc-a:hover{color:#151412}.efc-a:hover svg{transform:translateX(3px)}
+@media (max-width:1099.98px){.fv-cols.efc-cols{gap:32px 20px}.fv-cols.efc-cols{grid-template-columns:1fr 1fr}
+  .fv-cols.efc-cols .fv-col:nth-child(3),.fv-cols.efc-cols .fv-col:last-child{grid-column:1/-1}}
+.fv-bar:has(.efa-wrap){align-items:center}
+@media (max-width:1099.98px){.fv-bar:has(.efa-wrap){align-items:flex-start}}

@@ -1,0 +1,33 @@
+/* Replacement landing pages only (/furnace-replacement/, /boiler-replacement/, /heat-pump-replacement/).
+   Built from the site's own tokens; nothing here is used by any other page. */
+.lp-now{position:relative;z-index:1;padding:0 var(--pad);margin-top:-24px;display:flex;justify-content:center}
+.lp-now .in{width:100%;max-width:var(--max);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 14px 14px 22px;border-radius:99px;background:#fff;border:1px solid var(--frost)}
+.lp-now p{font:300 16px/22px Inter,sans-serif;color:var(--navy)}
+.lp-now p b{font-weight:500}
+.lp-now .acts{display:flex;gap:8px;flex:none}
+.lp-now .lp-n{display:none}
+.lp-tx{font:300 15px/21px Inter,sans-serif;color:var(--navy)}
+.lp-tx a{text-decoration:underline;text-underline-offset:3px}
+.lp-cmp{width:100%;margin-top:40px;border-radius:8px;background:linear-gradient(#fff 0%,#e8f8ff 100%);overflow:hidden}
+.lp-cmp .row{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-top:1px solid var(--frost)}
+.lp-cmp .row:first-child{border-top:0}
+.lp-cmp .row>*{padding:16px 24px;font:300 15px/21px Inter,sans-serif;color:var(--navy)}
+.lp-cmp .hd>*{font:400 20px/26px Geist,sans-serif;letter-spacing:-.4px;padding-top:24px}
+.lp-cmp .hd .hp{color:var(--blue)}
+.lp-cmp .k{font-weight:400}
+.lp-cmp .hp{background:rgba(0,127,228,.05)}
+.lp-cmp .yes{font-weight:400;color:var(--blue)}
+.lp-cmp-note{margin-top:14px;font:300 13px/18px Inter,sans-serif;color:var(--navy);opacity:.8}
+.lp-cmp-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+@media (max-width:809.98px){
+  .lp-now{margin-top:-8px}
+  .lp-now .in{flex-direction:column;align-items:flex-start;border-radius:16px;padding:18px}
+  .lp-now .acts{width:100%}
+  .lp-now .acts .btn{flex:1 1 0;min-width:0;justify-content:center;padding:0 12px}
+  .lp-now .lp-w{display:none}.lp-now .lp-n{display:inline}
+  .lp-cmp .row{grid-template-columns:1fr 1fr}
+  .lp-cmp .row .k{grid-column:1/-1;padding-bottom:0}
+  .lp-cmp .hd .k{display:none}
+  .lp-cmp .row>*{padding:12px 16px}
+  .lp-cmp .hd>*{font-size:17px;line-height:22px;padding-top:18px}
+}

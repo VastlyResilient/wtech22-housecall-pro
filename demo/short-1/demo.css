@@ -1,0 +1,40 @@
+/* Menu demo (test copy only). Same colours, fonts and pill style as the site. */
+
+/* shorter scroll runways: same animations, less scrolling */
+.spacer{height:42vh}.spacer.half{height:22vh}
+.trig{height:38vh}
+.cta-anim{height:1800px}
+@media (max-width:809.98px){.cta-anim{height:1830px}}
+
+/* desktop header dropdowns */
+.pill .dd{position:relative;display:flex}
+.pill .dd>button{display:flex;align-items:center;gap:6px;font:300 16px/22.4px Inter,sans-serif;letter-spacing:-.2px;color:var(--ink);padding:9px 16px 9px 18px;border:0;border-radius:99px;background:none;cursor:pointer;white-space:nowrap;transition:background .3s var(--ease-fr),color .3s var(--ease-fr)}
+.pill .dd>button svg{width:12px;height:12px;transition:transform .3s var(--ease-fr)}
+.pill .dd>button:hover,.pill .dd.open>button{background:var(--ink);color:#fff}
+.pill .dd.open>button svg{transform:rotate(180deg)}
+.pill .ddp{position:absolute;top:calc(100% + 10px);left:0;min-width:240px;padding:8px;border-radius:14px;background:#fff;box-shadow:0 16px 40px rgba(5,58,100,.14),0 0 0 1px rgba(5,58,100,.06);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s var(--ease-fr),transform .25s var(--ease-fr),visibility 0s .25s}
+.pill .dd.open .ddp{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease-fr),transform .25s var(--ease-fr)}
+.pill .ddp.two{display:grid;grid-template-columns:1fr 1fr;min-width:400px}
+.pill .ddp a{display:flex;align-items:center;padding:10px 12px;border-radius:9px;font:400 15px/20px Inter,sans-serif;color:var(--ink)}
+.pill .ddp a:hover{background:#f3f7fb;color:var(--ink)}
+.pill .ddp .all{grid-column:1/-1;margin-top:4px;border-top:1px solid rgba(5,58,100,.08);border-radius:0 0 9px 9px;color:var(--blue)}
+
+/* mid-size laptops: a slightly tighter pill so it never touches the logo; below 1280 px the ⋮ menu takes over */
+@media (min-width:1200px) and (max-width:1439.98px){.pill a{padding:9px 12px;font-size:15px}.pill .dd>button{padding:9px 11px 9px 12px;font-size:15px}}
+@media (min-width:1200px) and (max-width:1279.98px){.pill{display:none}.kebab{display:flex}}
+@media (max-width:1199.98px){.mi{min-height:46px}}
+
+
+/* moved-section pages: the page heading already says what the section's own title said */
+body[data-hidet] main > section:not(.phead):not(#book) .titles{display:none}
+body[data-hidet] main > section:not(.phead):not(#book){padding-top:24px}
+/* the menu item for the page you're on */
+.pill a[aria-current=page]{background:var(--ink);color:#fff}
+.pill .ddp a[aria-current=page]{background:#f3f7fb;color:var(--ink);font-weight:500}
+
+/* Variation 1: simple grouped menu */
+.pill .ddp.ico{min-width:230px}
+.pill .ddp.ico a{gap:12px}
+.pill .ddp.ico a svg{width:18px;height:18px;flex:none;color:var(--blue)}
+@media (min-width:1440px) and (max-width:1599.98px){.pill a{padding:9px 13px}.pill .dd>button{padding:9px 12px 9px 14px}}
+@media (min-width:1280px) and (max-width:1439.98px){.pill a{padding:9px 9px;font-size:14.5px}.pill .dd>button{padding:9px 8px 9px 10px;font-size:14.5px}}

@@ -1,0 +1,120 @@
+/* Menu demo (test copy only). Same colours, fonts and pill style as the site. */
+
+/* shorter scroll runways: same animations, less scrolling */
+.spacer{height:42vh}.spacer.half{height:22vh}
+.trig{height:38vh}
+.cta-anim{height:1800px}
+@media (max-width:809.98px){.cta-anim{height:1830px}}
+
+/* desktop header dropdowns */
+.pill .dd{position:relative;display:flex}
+.pill .dd>button{display:flex;align-items:center;gap:6px;font:300 16px/22.4px Inter,sans-serif;letter-spacing:-.2px;color:var(--ink);padding:9px 16px 9px 18px;border:0;border-radius:99px;background:none;cursor:pointer;white-space:nowrap;transition:background .3s var(--ease-fr),color .3s var(--ease-fr)}
+.pill .dd>button svg{width:12px;height:12px;transition:transform .3s var(--ease-fr)}
+.pill .dd>button:hover,.pill .dd.open>button{background:var(--ink);color:#fff}
+.pill .dd.open>button svg{transform:rotate(180deg)}
+.pill .ddp{position:absolute;top:calc(100% + 10px);left:0;min-width:240px;padding:8px;border-radius:14px;background:#fff;box-shadow:0 16px 40px rgba(5,58,100,.14),0 0 0 1px rgba(5,58,100,.06);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s var(--ease-fr),transform .25s var(--ease-fr),visibility 0s .25s}
+.pill .dd.open .ddp{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease-fr),transform .25s var(--ease-fr)}
+.pill .ddp.two{display:grid;grid-template-columns:1fr 1fr;min-width:400px}
+.pill .ddp a{display:flex;align-items:center;padding:10px 12px;border-radius:9px;font:400 15px/20px Inter,sans-serif;color:var(--ink)}
+.pill .ddp a:hover{background:#f3f7fb;color:var(--ink)}
+.pill .ddp .all{grid-column:1/-1;margin-top:4px;border-top:1px solid rgba(5,58,100,.08);border-radius:0 0 9px 9px;color:var(--blue)}
+
+/* mid-size laptops: a slightly tighter pill so it never touches the logo; below 1280 px the ⋮ menu takes over */
+@media (min-width:1200px) and (max-width:1439.98px){.pill a{padding:9px 12px;font-size:15px}.pill .dd>button{padding:9px 11px 9px 12px;font-size:15px}}
+@media (min-width:1200px) and (max-width:1279.98px){.pill{display:none}.kebab{display:flex}}
+@media (max-width:1199.98px){.mi{min-height:46px}}
+
+
+/* moved-section pages: the page heading already says what the section's own title said */
+body[data-hidet] main > section:not(.phead):not(#book) .titles{display:none}
+body[data-hidet] main > section:not(.phead):not(#book){padding-top:24px}
+/* the menu item for the page you're on */
+.pill a[aria-current=page]{background:var(--ink);color:#fff}
+.pill .ddp a[aria-current=page]{background:#f3f7fb;color:var(--ink);font-weight:500}
+
+/* Variation 2: Explore panel with photos, and photo cards on the home page */
+.xth{display:block;flex:none;overflow:hidden;background:#e7eef5}
+.xth img{display:block;width:100%;height:100%;object-fit:cover}
+.xth.ico{display:grid;place-items:center;background:var(--ink);color:#fff}
+
+.pill{position:relative}
+.pill .dd.wide{position:static}
+.pill .ddp.mega{width:760px;display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:10px;padding:12px}
+.mega .mh,.mexp .mh{margin:0;padding:6px 10px 8px;font:600 11px/14px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(5,58,100,.55)}
+.mega .xtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.pill .ddp a.xtile{gap:12px;padding:8px;border-radius:12px;align-items:center}
+.xtile .xth{width:64px;height:48px;border-radius:9px}
+.xtile .xth.ico svg{width:22px;height:22px}
+.xtile .xtx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.xtile b,.xtile small{white-space:normal}
+.xtile b{font:500 15px/19px Inter,sans-serif;color:var(--ink)}
+.xtile small{font:400 12.5px/16px Inter,sans-serif;color:rgba(5,58,100,.62);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mega .pages{border-left:1px solid rgba(5,58,100,.08);padding-left:10px;display:flex;flex-direction:column}
+.mega .pages .callp{margin-top:auto;color:var(--blue)}
+
+/* phone menu: the parts of the home page as tiles at the top */
+.mexp{margin:4px 0 8px;padding:10px;border-radius:12px;background:#f3f7fb}
+.mexp .mh{padding:2px 4px 8px}
+.mtg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mtg a{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px;border-radius:10px;background:#fff;font:500 14.5px/18px Inter,sans-serif;color:var(--ink);box-shadow:0 0 0 1px rgba(5,58,100,.07)}
+.mtg .xth{width:44px;height:40px;border-radius:7px}
+.mtg .xth.ico svg{width:19px;height:19px}
+
+
+/* home: one row of photo cards to the moved pages */
+.xplore .xg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.xc{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(5,58,100,.07),0 10px 30px rgba(5,58,100,.06);color:var(--ink);transition:box-shadow .35s var(--ease-fr),transform .35s var(--ease-fr)}
+.xc:hover{box-shadow:0 0 0 1px rgba(5,58,100,.12),0 18px 40px rgba(5,58,100,.12);transform:translateY(-2px)}
+.xci{display:block;aspect-ratio:16/9;overflow:hidden;background:#e7eef5}
+.xci img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-fr)}
+.xc:hover .xci img{transform:scale(1.04)}
+.xcb{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px}
+.xcb b{font:500 19px/24px Geist,Inter,sans-serif;letter-spacing:-.3px}
+.xcb small{font:400 14px/19px Inter,sans-serif;color:rgba(5,58,100,.65)}
+.xcb em{margin-top:8px;font:400 14px/18px Inter,sans-serif;font-style:normal;color:var(--blue)}
+@media (max-width:809.98px){
+  .xplore .xg{grid-template-columns:1fr;gap:8px}
+  .xc{flex-direction:row;align-items:center;border-radius:14px}
+  .xci{flex:none;width:96px;aspect-ratio:1/1;margin:8px;border-radius:10px}
+  .xcb{padding:8px 14px 8px 4px;gap:2px}.xcb b{font-size:17px;line-height:22px}.xcb small{font-size:13.5px;line-height:18px}.xcb em{display:none}
+}
+
+@media (min-width:1280px) and (max-width:1439.98px){.pill a{padding:9px 12px}}
+
+/* D: Blueprint - a plan sheet: faint grid paper, corner marks, spec tags, photos plotted in from the middle */
+.xd-sheet{position:relative;margin-top:8px;padding:28px;border-radius:20px;background-color:rgba(255,255,255,.55);
+  background-image:linear-gradient(rgba(0,127,228,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,127,228,.07) 1px,transparent 1px);background-size:24px 24px;box-shadow:inset 0 0 0 1px rgba(0,127,228,.14)}
+.xd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}
+.xd-c{position:relative;display:flex;flex-direction:column;color:var(--ink)}
+.xd-ph{position:relative;display:block;aspect-ratio:4/3}
+.xd-ph picture{position:absolute;inset:0;border-radius:6px;overflow:hidden;clip-path:inset(50% 0 50% 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1) calc(var(--d) + 250ms)}
+.xd-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.xd-c.on .xd-ph picture{clip-path:inset(0 0 0 0)}
+/* corner marks start near the middle and snap out to the corners */
+.xd-k{position:absolute;width:16px;height:16px;border:0 solid var(--blue);opacity:0;transition:transform .6s cubic-bezier(.2,1.3,.4,1) var(--d),opacity .3s var(--d)}
+.xd-k.k1{left:-7px;top:-7px;border-width:2px 0 0 2px;transform:translate(40px,30px)}
+.xd-k.k2{right:-7px;top:-7px;border-width:2px 2px 0 0;transform:translate(-40px,30px)}
+.xd-k.k3{left:-7px;bottom:-7px;border-width:0 0 2px 2px;transform:translate(40px,-30px)}
+.xd-k.k4{right:-7px;bottom:-7px;border-width:0 2px 2px 0;transform:translate(-40px,-30px)}
+.xd-c.on .xd-k{opacity:1;transform:none}
+.xd-tag{align-self:flex-start;margin:14px 0 6px;padding:3px 8px;border-radius:4px;background:rgba(0,127,228,.10);font:600 11px/14px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:var(--blue);
+  opacity:0;transition:opacity .4s var(--ease-fr) calc(var(--d) + 650ms)}
+.xd-tx{display:flex;flex-direction:column;gap:3px;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease-fr) calc(var(--d) + 700ms),transform .6s var(--ease-out) calc(var(--d) + 700ms)}
+.xd-tx b{font:400 21px/25px Geist,Inter,sans-serif;letter-spacing:-.4px}
+.xd-tx small{font:400 14px/19px Inter,sans-serif;color:rgba(5,58,100,.62)}
+/* a dimension line under each card that draws across */
+.xd-dim{position:relative;display:block;height:9px;margin-top:12px;border-left:1.5px solid rgba(0,127,228,.45);border-right:1.5px solid rgba(0,127,228,.45)}
+.xd-dim::after{content:"";position:absolute;left:0;right:0;top:4px;height:1.5px;background:rgba(0,127,228,.45);transform:scaleX(0);transition:transform .8s var(--ease-out) calc(var(--d) + 800ms)}
+.xd-c.on .xd-tag,.xd-c.on .xd-tx{opacity:1;transform:none}
+.xd-c.on .xd-dim::after{transform:none}
+.xd-c:hover .xd-tx b{color:var(--blue)}
+.xd-c{--d:calc(var(--i) % 3 * 110ms)}
+@media (max-width:809.98px){
+  .xd-sheet{padding:18px 16px;border-radius:16px;background-size:20px 20px}
+  .xd-grid{grid-template-columns:1fr 1fr;gap:26px 18px}
+  .xd-c{--d:calc(var(--i) % 2 * 110ms)}
+  .xd-k{width:12px;height:12px}
+  .xd-tag{margin:10px 0 4px;font-size:10px}
+  .xd-tx b{font-size:17px;line-height:21px}.xd-tx small{font-size:12.5px;line-height:16px}
+  .xd-dim{margin-top:8px}
+}

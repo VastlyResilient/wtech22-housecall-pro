@@ -1,0 +1,49 @@
+/* Menu + shorter landing page demo (test copy only). Same colours, fonts and pill style as the site. */
+
+/* 1. shorter scroll runways: same animations, less scrolling */
+.spacer{height:42vh}.spacer.half{height:22vh}
+.trig{height:38vh}
+.cta-anim{height:1800px}
+@media (max-width:809.98px){.cta-anim{height:1830px}}
+
+/* jumping to a section leaves room for the header and the section bar */
+#sol,#why,#projects,#financing,#reviews,#area,#faq{scroll-margin-top:118px}
+@media (max-width:1199.98px){#sol,#why,#projects,#financing,#reviews,#area,#faq{scroll-margin-top:112px}}
+
+/* 2. desktop header: Services and More open a small panel under the pill */
+.pill .dd{position:relative;display:flex}
+.pill .dd>button{display:flex;align-items:center;gap:6px;font:300 16px/22.4px Inter,sans-serif;letter-spacing:-.2px;color:var(--ink);padding:9px 16px 9px 18px;border:0;border-radius:99px;background:none;cursor:pointer;white-space:nowrap;transition:background .3s var(--ease-fr),color .3s var(--ease-fr)}
+.pill .dd>button svg{width:12px;height:12px;transition:transform .3s var(--ease-fr)}
+.pill .dd>button:hover,.pill .dd.open>button{background:var(--ink);color:#fff}
+.pill .dd.open>button svg{transform:rotate(180deg)}
+.pill .ddp{position:absolute;top:calc(100% + 10px);left:0;min-width:240px;padding:8px;border-radius:14px;background:#fff;box-shadow:0 16px 40px rgba(5,58,100,.14),0 0 0 1px rgba(5,58,100,.06);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s var(--ease-fr),transform .25s var(--ease-fr),visibility 0s .25s}
+.pill .dd.open .ddp{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease-fr),transform .25s var(--ease-fr)}
+.pill .ddp.two{display:grid;grid-template-columns:1fr 1fr;min-width:400px}
+.pill .ddp a{display:flex;align-items:center;padding:10px 12px;border-radius:9px;font:400 15px/20px Inter,sans-serif;color:var(--ink)}
+.pill .ddp a:hover{background:#f3f7fb;color:var(--ink)}
+.pill .ddp .all{grid-column:1/-1;margin-top:4px;border-top:1px solid rgba(5,58,100,.08);border-radius:0 0 9px 9px;color:var(--blue)}
+
+/* 3. "On this page" bar: appears once the visitor is past the top section */
+.jump{position:fixed;z-index:49;left:50%;top:74px;transform:translate(-50%,-8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s var(--ease-fr),transform .35s var(--ease-fr),visibility 0s .35s}
+.jump.show{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0);transition:opacity .35s var(--ease-fr),transform .35s var(--ease-fr)}
+.jin{display:flex;align-items:center;gap:2px;padding:4px;border-radius:99px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(5,58,100,.10),0 0 0 1px rgba(5,58,100,.06)}
+.jin a{position:relative;font:400 14px/18px Inter,sans-serif;letter-spacing:-.1px;color:var(--ink);padding:7px 14px;border-radius:99px;white-space:nowrap;transition:background .3s var(--ease-fr),color .3s var(--ease-fr)}
+.jin a:hover{background:#eef4fa}
+.jin a.on{background:var(--ink);color:#fff}
+body.mopen .jump{opacity:0;visibility:hidden;pointer-events:none}
+
+@media (max-width:1199.98px){
+  .jump{left:0;right:0;transform:translateY(-8px);top:var(--hh,70px)}
+  .jump.show{transform:none}
+  .jin{border-radius:0;padding:8px 12px;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:rgba(221,238,248,.95);box-shadow:0 1px 0 rgba(5,58,100,.08)}
+  .jin::-webkit-scrollbar{display:none}
+  .jin a{flex:none;background:#fff;padding:8px 14px;font-size:14px;min-height:36px;display:inline-flex;align-items:center;box-shadow:0 0 0 1px rgba(5,58,100,.08)}
+  .jin a.on{background:var(--ink);color:#fff;box-shadow:none}
+}
+
+/* 4. phone menu: a little tighter so the longer list fits one screen */
+@media (max-width:1199.98px){.mi{min-height:46px}.mlist{gap:0}}
+
+/* 5. mid-size laptops: a slightly tighter pill so it never touches the logo; below 1280 px the ⋮ menu takes over (this also ends the old overlap at 1101–1326 px) */
+@media (min-width:1200px) and (max-width:1439.98px){.pill a{padding:9px 12px;font-size:15px}.pill .dd>button{padding:9px 11px 9px 12px;font-size:15px}}
+@media (min-width:1200px) and (max-width:1279.98px){.pill{display:none}.kebab{display:flex}}

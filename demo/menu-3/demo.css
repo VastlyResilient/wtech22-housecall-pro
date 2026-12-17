@@ -1,0 +1,141 @@
+/* Menu demo (test copy only). Same colours, fonts and pill style as the site. */
+
+/* shorter scroll runways: same animations, less scrolling */
+.spacer{height:42vh}.spacer.half{height:22vh}
+.trig{height:38vh}
+.cta-anim{height:1800px}
+@media (max-width:809.98px){.cta-anim{height:1830px}}
+
+/* desktop header dropdowns */
+.pill .dd{position:relative;display:flex}
+.pill .dd>button{display:flex;align-items:center;gap:6px;font:300 16px/22.4px Inter,sans-serif;letter-spacing:-.2px;color:var(--ink);padding:9px 16px 9px 18px;border:0;border-radius:99px;background:none;cursor:pointer;white-space:nowrap;transition:background .3s var(--ease-fr),color .3s var(--ease-fr)}
+.pill .dd>button svg{width:12px;height:12px;transition:transform .3s var(--ease-fr)}
+.pill .dd>button:hover,.pill .dd.open>button{background:var(--ink);color:#fff}
+.pill .dd.open>button svg{transform:rotate(180deg)}
+.pill .ddp{position:absolute;top:calc(100% + 10px);left:0;min-width:240px;padding:8px;border-radius:14px;background:#fff;box-shadow:0 16px 40px rgba(5,58,100,.14),0 0 0 1px rgba(5,58,100,.06);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s var(--ease-fr),transform .25s var(--ease-fr),visibility 0s .25s}
+.pill .dd.open .ddp{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease-fr),transform .25s var(--ease-fr)}
+.pill .ddp.two{display:grid;grid-template-columns:1fr 1fr;min-width:400px}
+.pill .ddp a{display:flex;align-items:center;padding:10px 12px;border-radius:9px;font:400 15px/20px Inter,sans-serif;color:var(--ink)}
+.pill .ddp a:hover{background:#f3f7fb;color:var(--ink)}
+.pill .ddp .all{grid-column:1/-1;margin-top:4px;border-top:1px solid rgba(5,58,100,.08);border-radius:0 0 9px 9px;color:var(--blue)}
+
+/* mid-size laptops: a slightly tighter pill so it never touches the logo; below 1280 px the ⋮ menu takes over */
+@media (min-width:1200px) and (max-width:1439.98px){.pill a{padding:9px 12px;font-size:15px}.pill .dd>button{padding:9px 11px 9px 12px;font-size:15px}}
+@media (min-width:1200px) and (max-width:1279.98px){.pill{display:none}.kebab{display:flex}}
+@media (max-width:1199.98px){.mi{min-height:46px}}
+
+
+/* moved-section pages: the page heading already says what the section's own title said */
+body[data-hidet] main > section:not(.phead):not(#book) .titles{display:none}
+body[data-hidet] main > section:not(.phead):not(#book){padding-top:24px}
+/* the menu item for the page you're on */
+.pill a[aria-current=page]{background:var(--ink);color:#fff}
+.pill .ddp a[aria-current=page]{background:#f3f7fb;color:var(--ink);font-weight:500}
+
+/* Variation 2: Explore panel with photos, and photo cards on the home page */
+.xth{display:block;flex:none;overflow:hidden;background:#e7eef5}
+.xth img{display:block;width:100%;height:100%;object-fit:cover}
+.xth.ico{display:grid;place-items:center;background:var(--ink);color:#fff}
+
+.pill{position:relative}
+.pill .dd.wide{position:static}
+.pill .ddp.mega{width:760px;display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:10px;padding:12px}
+.mega .mh,.mexp .mh{margin:0;padding:6px 10px 8px;font:600 11px/14px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(5,58,100,.55)}
+.mega .xtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.pill .ddp a.xtile{gap:12px;padding:8px;border-radius:12px;align-items:center}
+.xtile .xth{width:64px;height:48px;border-radius:9px}
+.xtile .xth.ico svg{width:22px;height:22px}
+.xtile .xtx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.xtile b,.xtile small{white-space:normal}
+.xtile b{font:500 15px/19px Inter,sans-serif;color:var(--ink)}
+.xtile small{font:400 12.5px/16px Inter,sans-serif;color:rgba(5,58,100,.62);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mega .pages{border-left:1px solid rgba(5,58,100,.08);padding-left:10px;display:flex;flex-direction:column}
+.mega .pages .callp{margin-top:auto;color:var(--blue)}
+
+/* phone menu: the parts of the home page as tiles at the top */
+.mexp{margin:4px 0 8px;padding:10px;border-radius:12px;background:#f3f7fb}
+.mexp .mh{padding:2px 4px 8px}
+.mtg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mtg a{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px;border-radius:10px;background:#fff;font:500 14.5px/18px Inter,sans-serif;color:var(--ink);box-shadow:0 0 0 1px rgba(5,58,100,.07)}
+.mtg .xth{width:44px;height:40px;border-radius:7px}
+.mtg .xth.ico svg{width:19px;height:19px}
+
+
+/* home: one row of photo cards to the moved pages */
+.xplore .xg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.xc{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(5,58,100,.07),0 10px 30px rgba(5,58,100,.06);color:var(--ink);transition:box-shadow .35s var(--ease-fr),transform .35s var(--ease-fr)}
+.xc:hover{box-shadow:0 0 0 1px rgba(5,58,100,.12),0 18px 40px rgba(5,58,100,.12);transform:translateY(-2px)}
+.xci{display:block;aspect-ratio:16/9;overflow:hidden;background:#e7eef5}
+.xci img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-fr)}
+.xc:hover .xci img{transform:scale(1.04)}
+.xcb{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px}
+.xcb b{font:500 19px/24px Geist,Inter,sans-serif;letter-spacing:-.3px}
+.xcb small{font:400 14px/19px Inter,sans-serif;color:rgba(5,58,100,.65)}
+.xcb em{margin-top:8px;font:400 14px/18px Inter,sans-serif;font-style:normal;color:var(--blue)}
+@media (max-width:809.98px){
+  .xplore .xg{grid-template-columns:1fr;gap:8px}
+  .xc{flex-direction:row;align-items:center;border-radius:14px}
+  .xci{flex:none;width:96px;aspect-ratio:1/1;margin:8px;border-radius:10px}
+  .xcb{padding:8px 14px 8px 4px;gap:2px}.xcb b{font-size:17px;line-height:22px}.xcb small{font-size:13.5px;line-height:18px}.xcb em{display:none}
+}
+
+@media (min-width:1280px) and (max-width:1439.98px){.pill a{padding:9px 12px}}
+
+/* phone menu styles: shared pieces (photo square, icon square, title + line, Call / Book buttons) */
+.nm a{color:var(--ink)}
+.nm .n-ph{flex:none;display:block;width:52px;height:52px;border-radius:12px;overflow:hidden;background:#e4ecf4}
+.nm .n-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.nm .n-ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:var(--ice);color:var(--blue)}
+.nm .n-ic svg{width:23px;height:23px}
+.nm .n-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nm .n-t b{font:400 17px/22px Geist,Inter,sans-serif;letter-spacing:-.25px;color:var(--ink)}
+.nm .n-t small{font:400 13px/17px Inter,sans-serif;color:rgba(5,58,100,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm .n-call,.nm .n-book{display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:99px;font:400 16px/1 Inter,sans-serif;white-space:nowrap}
+.nm .n-call{background:var(--ink);color:#fff}
+.nm .n-book{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);padding:0 22px}
+.nm .n-call svg,.nm .n-book svg{width:19px;height:19px}
+.nm button{font:inherit;cursor:pointer}
+.nm-foot{margin:18px 10px 2px;font:400 12.5px/18px Inter,sans-serif;color:rgba(5,58,100,.55);text-align:center}
+.nm a:active,.nm button:active{opacity:.7}
+/* the page's own Call/Book bar steps aside while the menu is open (the menu has its own) */
+body.mopen .dock{opacity:0!important;pointer-events:none!important}
+
+/* menu 3: Bottom sheet - rises from the bottom within thumb reach; Call + Book pinned at the bottom; drag down to close */
+body .menu .sheet.nm3{top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;max-height:calc(100svh - 92px);padding:0;border-radius:26px 26px 0 0;background:#fff;
+  box-shadow:0 -18px 50px rgba(3,31,37,.22);transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.9,.25,1)}
+body.mopen .menu .sheet.nm3{transform:none}
+body .menu .sheet.nm3::before{display:none}
+.n3-grab{flex:none;display:grid;place-items:center;height:26px;touch-action:none;cursor:grab}
+.n3-grab i{width:42px;height:5px;border-radius:9px;background:#d3dce6}
+.n3-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 0 14px}
+.n3-hd{display:flex;align-items:baseline;justify-content:space-between;padding:12px 20px 10px}
+.n3-hd p{font:400 21px/26px Geist,Inter,sans-serif;letter-spacing:-.5px;color:var(--ink)}
+.n3-hd a{font:400 14px/1 Inter,sans-serif;color:var(--blue)!important}
+.n3-svc{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:0 20px 4px;scrollbar-width:none;overscroll-behavior-x:contain}
+.n3-svc::-webkit-scrollbar{display:none}
+.n3-svc a{flex:none;width:108px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;font:400 13px/16px Inter,sans-serif}
+.nm3 .n3-svc .n-ph{width:108px;height:124px;border-radius:16px}
+.n3-know{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 20px}
+.n3-know a{position:relative;display:block;height:84px;border-radius:16px;overflow:hidden}
+.n3-know a:first-child{grid-column:1/-1;height:96px}
+.nm3 .n3-know .n-ph{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+.n3-know a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,20,36,0) 15%,rgba(3,20,36,.55) 55%,rgba(3,20,36,.85))}
+.nm3 .n3-know .n-t{position:absolute;left:12px;right:10px;bottom:9px;z-index:1}
+.nm3 .n3-know .n-t b{color:#fff;font-size:16px}
+.n3-help{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 20px}
+.n3-help a{display:flex;align-items:center;gap:10px;padding:15px 12px;border-radius:14px;background:#f3f6fa;font:400 15px/1 Inter,sans-serif}
+.n3-help svg{flex:none;width:20px;height:20px;color:var(--blue)}
+.n3-small{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 20px 0;padding-top:10px;border-top:1px solid #edf2f7}
+.n3-small a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 0;font:400 12px/1 Inter,sans-serif;color:rgba(5,58,100,.72)!important}
+.n3-small svg{width:20px;height:20px;color:var(--navy)}
+.n3-cta{flex:none;display:flex;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #edf2f7;background:#fff}
+.nm3 .n3-cta .n-call{flex:1}.nm3 .n3-cta .n-book{flex:1.25;padding:0 12px}
+.n-ask{flex:none;display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:var(--navy);color:#fff}
+.n-ask svg{width:21px;height:21px}
+/* opening: the service photos slide in after the sheet */
+.nm3 .n3-svc a{opacity:0;transform:translateX(40px);transition:opacity .4s var(--ease-fr),transform .6s var(--ease-out)}
+body.mopen .nm3 .n3-svc a{opacity:1;transform:none;transition-delay:calc(.15s + var(--k,0) * 45ms)}
+@media (min-width:600px){body .menu .sheet.nm3{left:50%;right:auto;width:520px;margin-left:-260px}}
+/* the sheet comes from below: darker backdrop, no logo floating over the page */
+body[data-nm="3"] .menu{background:rgba(6,16,28,.5)}
+body[data-nm="3"].mopen .hdr .logo{opacity:0;pointer-events:none}

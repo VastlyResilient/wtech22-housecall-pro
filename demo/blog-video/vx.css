@@ -109,3 +109,26 @@ html.vt-lock,html.vt-lock body{overflow:hidden}
   .vt-hide-s{display:none}
 }
 @media (prefers-reduced-motion:reduce){.vt,.vt-stage,.vx-card img,.vx-play,.vt-big span{transition:none}}
+
+/* About this video (replaces the transcript, 2026-12-19) */
+.vt-about{padding:16px 18px 28px}
+.vt-lead{font:400 15.5px/1.65 Inter,sans-serif;color:#d6d9df;margin:0 0 22px}
+.vt-about h3{font:700 12px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8c929d;margin:0 0 10px}
+.vt-pts{list-style:none;padding:0;margin:0 0 22px}
+.vt-pts button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:30px 1fr auto;gap:2px 12px;width:100%;padding:10px 8px;border-radius:10px;transition:background .15s}
+.vt-pts button:hover,.vt-pts button:focus-visible{background:#1a1d23}
+.vt-pts span{grid-row:1/3;width:28px;height:28px;border-radius:50%;background:#22262e;color:#fff;display:grid;place-items:center;font:700 13px/1 Inter,sans-serif;transition:background .2s}
+.vt-pts b{font:700 15px/1.35 Inter,sans-serif;color:#fff}
+.vt-pts small{grid-column:2;font:400 13.5px/1.45 Inter,sans-serif;color:#9aa0ab}
+.vt-pts em{grid-row:1;grid-column:3;font:600 12px/20px Inter,sans-serif;font-style:normal;color:#7d838e;font-variant-numeric:tabular-nums}
+.vt-pts button.now{background:#1f2229}
+.vt-pts button.now span{background:var(--np-red,#b0130f)}
+.vt-tip{border-left:3px solid var(--np-red,#b0130f);background:#17191e;border-radius:0 10px 10px 0;padding:12px 14px;margin:0 0 22px}
+.vt-tip b{display:block;font:700 13px/1.3 Inter,sans-serif;color:#fff;margin-bottom:4px}
+.vt-tip p{margin:0;font:400 14px/1.55 Inter,sans-serif;color:#c3c7ce}
+.vt-dl{margin:0;display:grid;gap:0;border-top:1px solid #22252c}
+.vt-dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 2px;border-bottom:1px solid #22252c;font:500 13.5px/1.4 Inter,sans-serif}
+.vt-dl dt{color:#8c929d}
+.vt-dl dd{margin:0;color:#e9eaee;text-align:right}
+.vt-dl a{color:#fff;text-decoration:underline;text-decoration-color:var(--np-red,#d0211c);text-underline-offset:3px}
+@media (max-width:980px){.vt-about{padding:14px 16px 28px}}
